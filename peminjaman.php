@@ -248,10 +248,10 @@ $dataPeminjaman = mysqli_query(
         }
         /* NAVBAR */
         .navbar {
-            background: #007bff;
-            height: 58px;
-            min-height: 58px;
-            max-height: 58px;
+            background: #003c7c;
+            height: 65px;
+            min-height: 65px;
+            max-height: 65px;
             position: fixed;
             top: 0;
             left: 0;
@@ -259,40 +259,41 @@ $dataPeminjaman = mysqli_query(
             z-index: 1030;
         }
         .navbar .container-fluid {
-            height: 58px;
+            height: 65px;
             display: flex;
             align-items: center;
         }
         /* PAGE LAYOUT */
         .page-layout {
             display: flex;
-            margin-top: 58px;
-            min-height: calc(100vh - 58px);
+            margin-top: 65px;
+            min-height: calc(100vh - 65px);
         }
         /* SIDEBAR */
         aside {
             width: 220px;
             min-width: 220px;
-            height: calc(100vh - 58px);
+            height: calc(100vh - 65px);
             position: fixed;
-            top: 58px;
+            top: 65px;
             left: 0;
             background-color: #f8faff;
             overflow-y: auto;
             z-index: 1020;
+            border-radius: 0 20px 20px 0;
         }
         .sidebar-link {
             transition: 0.2s;
-            color: #17458a !important;
+            color: #003c7c !important;
             font-weight: 500;
         }
         .sidebar-link:hover {
             background-color: #cfe2ff;
-            color: #007bff !important;
+            color: #003c7c !important;
         }
         .sidebar-link.active {
             background-color: #cfe2ff;
-            color: #007bff !important;
+            color: #003c7c !important;
             font-weight: bold;
             border-left: 4px solid #007bff;
         }
