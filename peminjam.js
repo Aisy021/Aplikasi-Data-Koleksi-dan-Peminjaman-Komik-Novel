@@ -7,7 +7,7 @@ formPeminjam.addEventListener("submit", function(event) {
 
     if (!/^[0-9]+$/.test(noHP)) {
         event.preventDefault();
-        alert("Nomor HP harus diisi dengan angka!");
+        alert("Nomor HP hanya bisa diisi dengan angka!");
         inputNoHP.focus();
         return;
     }
