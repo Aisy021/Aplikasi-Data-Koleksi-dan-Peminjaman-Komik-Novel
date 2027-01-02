@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -38,25 +37,45 @@ if (isset($_GET['edit'])) {
 // UPDATE GENRE
 if (isset($_POST['update'])) {
     $id = $_POST['id_genre'];
-    $nama_genre = $_POST['nama_genre'];
-    $queryUpdate = mysqli_query($conn, "UPDATE genre SET
-        nama_genre = '$nama_genre'
-        WHERE id_genre = '$id'");
+    $nama_genre = trim($_POST['nama_genre']);
 
-    if ($queryUpdate) {
-        header("Location: genre.php?pesan=edit");
+    $cekGenre = mysqli_query($conn, "SELECT * FROM genre
+        WHERE LOWER(nama_genre) = LOWER('$nama_genre')
+        AND id_genre != '$id'");
+
+    if (mysqli_num_rows($cekGenre) > 0) {
+        header("Location: genre.php?edit=$id&pesan=duplikat");
         exit;
+    } else {
+        $queryUpdate = mysqli_query($conn, "UPDATE genre SET
+            nama_genre = '$nama_genre'
+            WHERE id_genre = '$id'");
+
+        if ($queryUpdate) {
+            header("Location: genre.php?pesan=edit");
+            exit;
+        }
     }
 }
 // TAMBAH GENRE
 if (isset($_POST['tambah'])) {
-    $nama_genre = $_POST['nama_genre'];
-    $queryTambah = mysqli_query($conn, "INSERT INTO genre (nama_genre)
-        VALUES ('$nama_genre')");
+    $nama_genre = trim($_POST['nama_genre']);
 
-    if ($queryTambah) {
-        header("Location: genre.php?pesan=tambah");
+    // Cek apakah genre sudah terdaftar
+    $cekGenre = mysqli_query($conn, "SELECT * FROM genre
+        WHERE LOWER(nama_genre) = LOWER('$nama_genre')");
+
+    if (mysqli_num_rows($cekGenre) > 0) {
+        header("Location: genre.php?pesan=duplikat");
         exit;
+    } else {
+        $queryTambah = mysqli_query($conn, "INSERT INTO genre (nama_genre)
+            VALUES ('$nama_genre')");
+
+        if ($queryTambah) {
+            header("Location: genre.php?pesan=tambah");
+            exit;
+        }
     }
 }
 ?>
@@ -278,6 +297,11 @@ if (isset($_POST['tambah'])) {
             <?php if (isset($_GET['pesan']) && $_GET['pesan'] == 'tambah') { ?>
                 <div class="alert alert-success">
                     Genre berhasil ditambahkan.
+                </div>
+            <?php } ?>
+            <?php if (isset($_GET['pesan']) && $_GET['pesan'] == 'duplikat') { ?>
+                <div class="alert alert-warning">
+                    Genre sudah terdaftar, silakan masukkan nama genre lain.
                 </div>
             <?php } ?>
 
